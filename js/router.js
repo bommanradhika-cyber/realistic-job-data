@@ -75,19 +75,27 @@
   }
 
   function renderDashboard() {
-    outlet.innerHTML =
-      '<div class="ds-empty">' +
-      '<h2 class="ds-empty__title">No jobs yet</h2>' +
-      '<p class="ds-empty__message">In the next step, you will load a realistic dataset.</p>' +
-      "</div>";
+    if (window.JobsApp && window.JobsApp.initDashboard) {
+      window.JobsApp.initDashboard(outlet);
+    } else {
+      outlet.innerHTML =
+        '<div class="ds-empty">' +
+        '<h2 class="ds-empty__title">No jobs yet</h2>' +
+        '<p class="ds-empty__message">In the next step, you will load a realistic dataset.</p>' +
+        "</div>";
+    }
   }
 
   function renderSaved() {
-    outlet.innerHTML =
-      '<div class="ds-empty">' +
-      '<h2 class="ds-empty__title">Saved jobs</h2>' +
-      '<p class="ds-empty__message">Jobs you save will appear here. Nothing saved yet.</p>' +
-      "</div>";
+    if (window.JobsApp && window.JobsApp.initSaved) {
+      window.JobsApp.initSaved(outlet);
+    } else {
+      outlet.innerHTML =
+        '<div class="ds-empty">' +
+        '<h2 class="ds-empty__title">Saved jobs</h2>' +
+        '<p class="ds-empty__message">Jobs you save will appear here. Nothing saved yet.</p>' +
+        "</div>";
+    }
   }
 
   function renderDigest() {

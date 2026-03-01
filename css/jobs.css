@@ -1,0 +1,176 @@
+/**
+ * Job Notification Tracker — Job cards, filter bar, modal.
+ */
+
+/* ——— Filter bar ——— */
+.ds-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.ds-filter-bar__search {
+  flex: 1 1 200px;
+  min-width: 160px;
+}
+
+.ds-filter-bar__select {
+  flex: 0 1 auto;
+  min-width: 120px;
+}
+
+.ds-filter-empty {
+  padding: var(--space-4);
+  text-align: center;
+  font-size: var(--text-body);
+  color: var(--color-text);
+  opacity: 0.85;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  margin: 0;
+}
+
+/* ——— Job list ——— */
+.ds-job-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ——— Job card ——— */
+.ds-job-card {
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.ds-job-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading-sm);
+  font-weight: 600;
+  margin: 0 0 var(--space-1);
+  color: var(--color-text);
+}
+
+.ds-job-card__company {
+  font-size: var(--text-body);
+  margin: 0 0 var(--space-1);
+  color: var(--color-text);
+  opacity: 0.9;
+}
+
+.ds-job-card__meta {
+  font-size: var(--text-caption);
+  margin: 0 0 var(--space-1);
+  color: var(--color-text);
+  opacity: 0.8;
+}
+
+.ds-job-card__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.ds-job-card__badge {
+  font-size: var(--text-caption);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.ds-job-card__posted {
+  font-size: var(--text-caption);
+  color: var(--color-text);
+  opacity: 0.75;
+}
+
+.ds-job-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.ds-job-card__btn {
+  text-decoration: none;
+}
+
+/* ——— Modal ——— */
+.ds-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(17, 17, 17, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.ds-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ds-modal__inner {
+  max-width: var(--text-max-width);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--space-4);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+.ds-modal__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading-md);
+  font-weight: 600;
+  margin: 0 0 var(--space-1);
+  color: var(--color-text);
+}
+
+.ds-modal__company {
+  font-size: var(--text-body);
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+  opacity: 0.9;
+}
+
+.ds-modal__meta {
+  font-size: var(--text-caption);
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+  opacity: 0.8;
+}
+
+.ds-modal__description {
+  font-size: var(--text-body);
+  line-height: var(--line-height-body);
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+}
+
+.ds-modal__skills {
+  font-size: var(--text-body);
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+  opacity: 0.9;
+}
+
+.ds-modal__close {
+  margin-top: var(--space-2);
+}
