@@ -1,0 +1,172 @@
+/**
+ * Design System — Navigation
+ * Shared top bar: app name + links. Active = deep red underline. No flashy hover.
+ */
+
+.ds-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--border-width) solid var(--border-color);
+  background: var(--color-bg);
+  flex-shrink: 0;
+}
+
+.ds-nav-bar__brand {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.ds-nav-bar__brand:hover {
+  color: var(--color-text);
+  opacity: 0.85;
+}
+
+.ds-nav-bar__brand.is-active {
+  border-bottom-color: var(--color-accent);
+}
+
+.ds-nav-bar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ds-nav-bar__link {
+  font-size: var(--text-body);
+  color: var(--color-text);
+  text-decoration: none;
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transition), opacity var(--transition);
+}
+
+.ds-nav-bar__link:hover {
+  opacity: 0.85;
+}
+
+.ds-nav-bar__link.is-active {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* Hamburger (hidden on desktop) */
+.ds-nav-bar__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--color-text);
+  transition: border-color var(--transition);
+}
+
+.ds-nav-bar__toggle:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.ds-nav-bar__toggle-icon {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--color-text);
+}
+
+.ds-nav-bar__toggle-icon::before,
+.ds-nav-bar__toggle-icon::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--color-text);
+  margin-top: 5px;
+}
+
+.ds-nav-bar__toggle-icon::after {
+  margin-top: 5px;
+}
+
+/* Mobile: show hamburger, hide inline links */
+@media (max-width: 768px) {
+  .ds-nav-bar__links {
+    display: none;
+  }
+
+  .ds-nav-bar__links.is-open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-2);
+    border-bottom: var(--border-width) solid var(--border-color);
+    background: var(--color-bg);
+    z-index: 10;
+  }
+
+  .ds-nav-bar__links.is-open .ds-nav-bar__link {
+    padding: var(--space-2);
+    border-bottom: none;
+    border-left: 3px solid transparent;
+  }
+
+  .ds-nav-bar__links.is-open .ds-nav-bar__link.is-active {
+    border-left-color: var(--color-accent);
+    border-bottom-color: transparent;
+  }
+
+  .ds-nav-bar__toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .ds-nav-bar {
+    position: relative;
+  }
+}
+
+/* Route content area (placeholder / 404) */
+.ds-route {
+  flex: 1;
+  padding: var(--space-5) var(--space-4);
+}
+
+.ds-route__headline {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading-lg);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  max-width: var(--text-max-width);
+}
+
+.ds-route__subtext {
+  font-size: var(--text-body-lg);
+  line-height: var(--line-height-body);
+  margin: 0;
+  color: var(--color-text);
+  opacity: 0.75;
+  max-width: var(--text-max-width);
+}
