@@ -181,3 +181,59 @@
 .ds-empty__action {
   margin-top: var(--space-2);
 }
+
+/* ——— Landing CTA ——— */
+.ds-landing__cta {
+  margin-top: var(--space-4);
+}
+
+/* ——— Form field (settings placeholder) ——— */
+.ds-field {
+  margin-bottom: var(--space-3);
+}
+
+.ds-field:last-child {
+  margin-bottom: 0;
+}
+
+.ds-field__label {
+  display: block;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+  color: var(--color-text);
+}
+
+.ds-field__input,
+.ds-field__select {
+  width: 100%;
+  padding: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.ds-field__select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+.ds-field__input:focus,
+.ds-field__select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.ds-route__intro {
+  margin-bottom: var(--space-4);
+}
+
+.ds-route .ds-card.ds-route__form {
+  max-width: var(--text-max-width);
+}

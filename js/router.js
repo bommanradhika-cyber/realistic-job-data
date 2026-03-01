@@ -1,21 +1,10 @@
 /**
- * Route skeleton — SPA navigation. No full page reloads.
- * Routes: /, /dashboard, /saved, /digest, /settings, /proof, 404.
+ * Job Notification Tracker — SPA router.
+ * Routes: /, /dashboard, /settings, /saved, /digest, /proof, 404.
  */
 
 (function () {
-  var ROUTES = {
-    "/": { title: "Home", name: "Home" },
-    "/dashboard": { title: "Dashboard", name: "Dashboard" },
-    "/saved": { title: "Saved", name: "Saved" },
-    "/digest": { title: "Digest", name: "Digest" },
-    "/settings": { title: "Settings", name: "Settings" },
-    "/proof": { title: "Proof", name: "Proof" }
-  };
-
-  var PLACEHOLDER_SUBTEXT = "This section will be built in the next step.";
-  var NOT_FOUND_TITLE = "Page Not Found";
-  var NOT_FOUND_SUBTEXT = "The page you are looking for does not exist.";
+  var APP_TITLE = "Job Notification Tracker";
 
   var outlet = document.getElementById("route-outlet");
   var navLinks = document.getElementById("nav-links");
@@ -24,16 +13,6 @@
   function getPath() {
     var hash = window.location.hash.slice(1) || "/";
     return hash.charAt(0) === "/" ? hash : "/" + hash;
-  }
-
-  function render(title, subtext) {
-    outlet.innerHTML =
-      '<h1 class="ds-route__headline">' +
-      escapeHtml(title) +
-      "</h1>" +
-      '<p class="ds-route__subtext">' +
-      escapeHtml(subtext) +
-      "</p>";
   }
 
   function escapeHtml(s) {
@@ -57,16 +36,111 @@
     if (navLinks) navLinks.classList.remove("is-open");
   }
 
+  function renderLanding() {
+    outlet.innerHTML =
+      '<h1 class="ds-route__headline">Stop Missing The Right Jobs.</h1>' +
+      '<p class="ds-route__subtext">Precision-matched job discovery delivered daily at 9AM.</p>' +
+      '<div class="ds-landing__cta">' +
+      '<a href="#/settings" class="ds-btn ds-btn--primary">Start Tracking</a>' +
+      "</div>";
+  }
+
+  function renderSettings() {
+    outlet.innerHTML =
+      '<h1 class="ds-route__headline">Settings</h1>' +
+      '<p class="ds-route__subtext ds-route__intro">Configure your preferences. Changes are not saved yet.</p>' +
+      '<div class="ds-card ds-route__form">' +
+      '<div class="ds-field">' +
+      '<label class="ds-field__label" for="role-keywords">Role keywords</label>' +
+      '<input type="text" id="role-keywords" class="ds-field__input" placeholder="e.g. Frontend, React, Product Manager" />' +
+      "</div>" +
+      '<div class="ds-field">' +
+      '<label class="ds-field__label" for="locations">Preferred locations</label>' +
+      '<input type="text" id="locations" class="ds-field__input" placeholder="e.g. San Francisco, Remote" />' +
+      "</div>" +
+      '<div class="ds-field">' +
+      '<label class="ds-field__label" for="mode">Mode</label>' +
+      '<select id="mode" class="ds-field__select">' +
+      "<option value=\"\">Select</option>" +
+      "<option value=\"remote\">Remote</option>" +
+      "<option value=\"hybrid\">Hybrid</option>" +
+      "<option value=\"onsite\">Onsite</option>" +
+      "</select>" +
+      "</div>" +
+      '<div class="ds-field">' +
+      '<label class="ds-field__label" for="experience">Experience level</label>' +
+      '<input type="text" id="experience" class="ds-field__input" placeholder="e.g. Mid-level, Senior" />' +
+      "</div>" +
+      "</div>";
+  }
+
+  function renderDashboard() {
+    outlet.innerHTML =
+      '<div class="ds-empty">' +
+      '<h2 class="ds-empty__title">No jobs yet</h2>' +
+      '<p class="ds-empty__message">In the next step, you will load a realistic dataset.</p>' +
+      "</div>";
+  }
+
+  function renderSaved() {
+    outlet.innerHTML =
+      '<div class="ds-empty">' +
+      '<h2 class="ds-empty__title">Saved jobs</h2>' +
+      '<p class="ds-empty__message">Jobs you save will appear here. Nothing saved yet.</p>' +
+      "</div>";
+  }
+
+  function renderDigest() {
+    outlet.innerHTML =
+      '<div class="ds-empty">' +
+      '<h2 class="ds-empty__title">Daily digest</h2>' +
+      '<p class="ds-empty__message">Your daily summary of matched jobs will appear here. This feature will be built in a later step.</p>' +
+      "</div>";
+  }
+
+  function renderProof() {
+    outlet.innerHTML =
+      '<h1 class="ds-route__headline">Proof</h1>' +
+      '<p class="ds-route__subtext">Placeholder for artifact collection. No logic yet.</p>';
+  }
+
+  function renderNotFound() {
+    outlet.innerHTML =
+      '<h1 class="ds-route__headline">Page Not Found</h1>' +
+      '<p class="ds-route__subtext">The page you are looking for does not exist.</p>';
+  }
+
   function handleRoute() {
     var path = getPath();
-    var config = ROUTES[path];
 
-    if (config) {
-      render(config.name, PLACEHOLDER_SUBTEXT);
-      document.title = config.title + " — Job Notification App";
-    } else {
-      render(NOT_FOUND_TITLE, NOT_FOUND_SUBTEXT);
-      document.title = NOT_FOUND_TITLE + " — Job Notification App";
+    switch (path) {
+      case "/":
+        renderLanding();
+        document.title = "Home — " + APP_TITLE;
+        break;
+      case "/dashboard":
+        renderDashboard();
+        document.title = "Dashboard — " + APP_TITLE;
+        break;
+      case "/settings":
+        renderSettings();
+        document.title = "Settings — " + APP_TITLE;
+        break;
+      case "/saved":
+        renderSaved();
+        document.title = "Saved — " + APP_TITLE;
+        break;
+      case "/digest":
+        renderDigest();
+        document.title = "Digest — " + APP_TITLE;
+        break;
+      case "/proof":
+        renderProof();
+        document.title = "Proof — " + APP_TITLE;
+        break;
+      default:
+        renderNotFound();
+        document.title = "Page Not Found — " + APP_TITLE;
     }
 
     setActiveLink(path);
@@ -82,7 +156,6 @@
       e.preventDefault();
       return;
     }
-    // Let default happen (hash change) so we don't need to pushState for hash
   }
 
   if (navLinks) {
