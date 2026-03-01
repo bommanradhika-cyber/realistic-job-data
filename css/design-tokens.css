@@ -1,0 +1,51 @@
+/**
+ * Design System — Tokens
+ * B2C product foundation. Calm, intentional, coherent.
+ * No gradients, glassmorphism, neon, or animation noise.
+ */
+
+:root {
+  /* ——— Color (max 4 in use) ——— */
+  --color-bg: #F7F6F3;
+  --color-text: #111111;
+  --color-accent: #8B0000;
+  --color-success: #4A6B4A;
+  --color-warning: #9A7B4F;
+
+  /* ——— Typography ——— */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --text-heading-lg: 2rem;
+  --text-heading-md: 1.5rem;
+  --text-heading-sm: 1.25rem;
+  --text-body: 1rem;
+  --text-body-lg: 1.125rem;
+  --text-caption: 0.875rem;
+
+  --line-height-tight: 1.4;
+  --line-height-body: 1.6;
+  --line-height-loose: 1.8;
+  --text-max-width: 720px;
+
+  /* ——— Spacing (only this scale: 8, 16, 24, 40, 64) ——— */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+
+  /* ——— Layout ——— */
+  --radius: 6px;
+  --border-width: 1px;
+  --border-color: rgba(17, 17, 17, 0.12);
+
+  /* ——— Interaction ——— */
+  --transition-duration: 180ms;
+  --transition-ease: ease-in-out;
+  --transition: var(--transition-duration) var(--transition-ease);
+
+  /* ——— Focus ——— */
+  --focus-outline: 2px solid var(--color-accent);
+  --focus-outline-offset: 2px;
+}

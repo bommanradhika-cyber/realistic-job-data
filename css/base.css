@@ -1,0 +1,24 @@
+/**
+ * Design System — Base
+ * Reset and default typography. Body 16–18px, line-height 1.6–1.8.
+ */
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-size: 1.0625rem; /* 17px — within 16–18px range */
+  line-height: var(--line-height-body);
+}
+
+p {
+  margin: 0 0 var(--space-2);
+  max-width: var(--text-max-width);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}

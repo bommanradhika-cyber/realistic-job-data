@@ -1,0 +1,9 @@
+/**
+ * Design System — Entry point
+ * B2C product foundation. Calm, intentional, coherent, confident.
+ */
+
+@import "design-tokens.css";
+@import "base.css";
+@import "layout.css";
+@import "components.css";

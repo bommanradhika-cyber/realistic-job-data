@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Notification App — Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/design-system.css" />
+</head>
+<body>
+  <div class="ds-page">
+    <!-- Top Bar -->
+    <header class="ds-top-bar">
+      <span class="ds-top-bar__app-name">Job Notification App</span>
+      <span class="ds-top-bar__progress">Step 1 / 4</span>
+      <span class="ds-top-bar__status">In Progress</span>
+    </header>
+
+    <!-- Context Header -->
+    <section class="ds-context-header">
+      <h1 class="ds-context-header__headline">Set up your first notification</h1>
+      <p class="ds-context-header__subtext">Choose a source and we’ll guide you through the rest.</p>
+    </section>
+
+    <!-- Main: Workspace (70%) + Panel (30%) -->
+    <main class="ds-main">
+      <div class="ds-workspace">
+        <div class="ds-card">
+          <h2 class="ds-card__title">Workspace area</h2>
+          <p class="ds-card__body">Primary content lives here. Clean cards, subtle borders, no crowding.</p>
+        </div>
+        <div class="ds-card">
+          <h2 class="ds-card__title">Another card</h2>
+          <p class="ds-card__body">Predictable components only. Same border radius everywhere.</p>
+        </div>
+      </div>
+      <div class="ds-panel">
+        <p class="ds-step-explanation">This step connects your account to the notification source. You’ll need access to the source dashboard.</p>
+        <div class="ds-prompt-box">Copy this prompt if needed:
+
+Configure job alerts for role: Engineering</div>
+        <button type="button" class="ds-btn ds-btn--primary">Continue</button>
+        <button type="button" class="ds-btn ds-btn--secondary">Back</button>
+      </div>
+    </main>
+
+    <!-- Proof Footer -->
+    <footer class="ds-proof-footer">
+      <ul class="ds-proof-footer__list">
+        <li class="ds-proof-footer__item">UI Built</li>
+        <li class="ds-proof-footer__item">Logic Working</li>
+        <li class="ds-proof-footer__item">Test Passed</li>
+        <li class="ds-proof-footer__item">Deployed</li>
+      </ul>
+    </footer>
+  </div>
+</body>
+</html>
